@@ -72,6 +72,10 @@ li {
 
 .acoes { display: flex; gap: 8px; }
 
+nav { display: flex; justify-content: center; gap: 16px; margin-top: 8px; }
+nav a { color: #fff; text-decoration: none; padding: 6px 12px; border: 1px solid #666; border-radius: 8px; }
+nav a:hover { background: #c62828; }
+
 /* Telas maiores */
 @media (min-width: 700px) {
   main { grid-template-columns: 1fr 1fr; align-items: start; }
