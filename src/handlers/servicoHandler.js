@@ -10,7 +10,7 @@ export const buscar = async (req, res) => {
         where: { id: Number(req.params.id) } 
     });
     if (!servico) {
-        return res.status(404).json({ error: "Serviço não encontrado" });
+        return res.status(404).json({ erro: "Serviço não encontrado" });
     }
     res.json(servico);
 };
