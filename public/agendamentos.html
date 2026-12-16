@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamentos | Barbearia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Barbearia</h1>
+    <nav>
+      <a href="agendamentos.html">Agendamentos</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="clientes.html">Clientes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="titulo-form">Novo agendamento</h2>
+
+      <form id="form-agendamento">
+        <input type="hidden" id="id">
+
+        <label for="cliente">Cliente</label>
+        <select id="cliente" required></select>
+
+        <label for="servico">Serviço</label>
+        <select id="servico" required></select>
+
+        <label for="dataHora">Data e hora</label>
+        <input type="datetime-local" id="dataHora" required>
+
+        <div id="bloco-status" hidden>
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="AGENDADO">Agendado</option>
+            <option value="CONCLUIDO">Concluído</option>
+            <option value="CANCELADO">Cancelado</option>
+          </select>
+        </div>
+
+        <button type="submit">Salvar</button>
+        <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar edição</button>
+      </form>
+
+      <p id="mensagem" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Lista</h2>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+
+  <script src="js/agendamentos.js"></script>
+</body>
+</html>
