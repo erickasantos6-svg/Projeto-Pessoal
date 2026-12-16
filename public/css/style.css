@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+header {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 2px solid #fff;
+}
+
+main {
+  padding: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+label { display: block; margin: 12px 0 4px; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #666;
+  background: #222;
+  color: #fff;
+}
+
+button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: #c62828;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secundario { background: #444; }
+button.pequeno { width: auto; margin: 0; padding: 8px 12px; font-size: 0.9rem; }
+
+#mensagem { min-height: 1.5em; margin: 12px 0 0; }
+#mensagem.sucesso { color: #66bb6a; }
+#mensagem.erro { color: #ef5350; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #333;
+}
+
+.acoes { display: flex; gap: 8px; }
+
+/* Telas maiores */
+@media (min-width: 700px) {
+  main { grid-template-columns: 1fr 1fr; align-items: start; }
+  li { flex-direction: row; justify-content: space-between; align-items: center; }
+}

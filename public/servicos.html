@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços | Barbearia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Serviços</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="titulo-form">Novo serviço</h2>
+
+      <form id="form-servico">
+        <input type="hidden" id="id">
+
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Ex.: Corte na tesoura" required>
+
+        <label for="preco">Preço (R$)</label>
+        <input type="number" id="preco" step="0.01" min="0" inputmode="decimal" required>
+
+        <label for="duracaoMin">Duração (minutos)</label>
+        <input type="number" id="duracaoMin" min="1" inputmode="numeric" required>
+
+        <button type="submit" id="btn-salvar">Salvar</button>
+        <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar edição</button>
+      </form>
+
+      <p id="mensagem" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Lista</h2>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+
+  <script src="js/servicos.js"></script>
+</body>
+</html>
