@@ -47,21 +47,26 @@ function paraCampoLocal(iso) {
 
 // Preenche os <select> com clientes e serviços
 async function carregarOpcoes() {
-  const [respClientes, respServicos] = await Promise.all([
-    fetch("/clientes"),
-    fetch("/servicos"),
-  ]);
-  const clientes = await respClientes.json();
-  const servicos = await respServicos.json();
+  try {
+    const [respClientes, respServicos] = await Promise.all([
+      fetch("/clientes"),
+      fetch("/servicos"),
+    ]);
+    const clientes = await respClientes.json();
+    const servicos = await respServicos.json();
 
-  selectCliente.innerHTML = "";
-  selectServico.innerHTML = "";
+    selectCliente.innerHTML = "";
+    selectServico.innerHTML = "";
 
-  clientes.forEach((c) => selectCliente.add(new Option(c.nome, c.id)));
-  servicos.forEach((s) => selectServico.add(new Option(s.nome, s.id)));
+    clientes.forEach((c) => selectCliente.add(new Option(c.nome, c.id)));
+    servicos.forEach((s) => selectServico.add(new Option(s.nome, s.id)));
 
-  if (clientes.length === 0 || servicos.length === 0) {
-    mostrarMensagem("Cadastre ao menos um cliente e um serviço antes de agendar.", "erro");
+    if (clientes.length === 0 || servicos.length === 0) {
+      mostrarMensagem("Cadastre ao menos um cliente e um serviço antes de agendar.", "erro");
+    }
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem("Não foi possível conectar ao servidor.", "erro");
   }
 }
 
